@@ -14,4 +14,10 @@
       </a>
     </div>
   </form>
+  {% if object and user == object %}
+    <a href="{% url 'catalog:password-change' %}"
+       class="btn btn-warning mt-3">
+      Change my password
+    </a>
+  {% endif %}
 {% endblock %}

@@ -1,11 +1,13 @@
+from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.views import generic
 
-from catalog.forms import TaskForm, WorkerCreationForm, WorkerUpdateForm
+from catalog.forms import TaskForm, WorkerCreationForm, WorkerUpdateForm, TaskSearchForm, WorkerSearchForm
 from catalog.mixins import StaffOrTaskAuthorMixin, StaffRequiredMixin, StaffOrOwnerMixin
 from catalog.models import Worker, Task, TaskType, Position
 
@@ -23,6 +25,7 @@ def index(request):
         "num_workers": num_workers,
         "num_tasks": num_tasks,
         "num_visits": num_visits + 1,
+        "search_form": TaskSearchForm(request.GET or None),
     }
 
     return render(request, "catalog/index.html", context=context)
@@ -36,6 +39,28 @@ class TaskListView(LoginRequiredMixin, generic.ListView):
     template_name = "catalog/task_list.html"
     context_object_name = "tasks"
     paginate_by = 3
+
+    def get_context_data(self, *, object_list=None, **kwargs):
+        context = super(TaskListView, self).get_context_data(**kwargs)
+        context["search_form"] = TaskSearchForm(
+            self.request.GET
+        )
+        return context
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        form = TaskSearchForm(self.request.GET)
+        if form.is_valid():
+            query = form.cleaned_data["query"].strip()
+            priority = form.cleaned_data["priority"]
+            if query:
+                queryset = queryset.filter(
+                    Q(name__icontains=query)
+                    | Q(description__icontains=query)
+                )
+            if priority:
+                queryset = queryset.filter(priority=priority)
+        return queryset
 
 
 class TaskDetailView(LoginRequiredMixin, generic.DetailView):
@@ -98,6 +123,29 @@ class WorkerListView(LoginRequiredMixin, generic.ListView):
     context_object_name = "workers"
     paginate_by = 3
 
+    def get_context_data(self, *, object_list=None, **kwargs):
+        context = super(WorkerListView, self).get_context_data(**kwargs)
+        context["search_form"] = WorkerSearchForm(
+            self.request.GET
+        )
+        return context
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        form = WorkerSearchForm(self.request.GET)
+        if form.is_valid():
+            query = form.cleaned_data["query"].strip()
+            position = form.cleaned_data["position"]
+            if query:
+                queryset = queryset.filter(
+                    Q(username__icontains=query)
+                    | Q(first_name__icontains=query)
+                    | Q(last_name__icontains=query)
+                )
+            if position:
+                queryset = queryset.filter(position=position)
+        return queryset
+
 
 class WorkerDetailView(LoginRequiredMixin, generic.DetailView):
     model = Worker
@@ -140,6 +188,25 @@ class WorkerDeleteView(
 ):
     model = Worker
     success_url = reverse_lazy("catalog:worker-list")
+
+
+class WorkerPasswordChangeView(
+    LoginRequiredMixin,
+    generic.FormView
+):
+    template_name = "catalog/worker_password_change.html"
+    form_class = PasswordChangeForm
+    success_url = reverse_lazy("catalog:worker-list")
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
+
+    def form_valid(self, form):
+        form.save()
+        update_session_auth_hash(self.request, form.user)
+        return super().form_valid(form)
 
 
 class TaskTypeListView(generic.ListView):

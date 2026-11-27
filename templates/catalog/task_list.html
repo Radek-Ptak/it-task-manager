@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
 {% block title %}
   <title>Tasks | IT Task Manager</title>
 {% endblock %}
@@ -14,6 +15,10 @@
       </a>
     </div>
   </div>
+  <form action="" method="get" class="form-inline mb-3">
+    {{ search_form|crispy }}
+    <input class="btn btn-secondary ml-2" type="submit" value="Search tasks">
+  </form>
   <ul>
   {% for task in tasks %}
     <li>

@@ -6,7 +6,7 @@ from django.core.validators import RegexValidator, MinLengthValidator
 from django.urls import reverse_lazy
 from django.utils.html import format_html
 
-from catalog.models import Task, Worker
+from catalog.models import Task, Worker, Position
 
 
 class TaskForm(forms.ModelForm):
@@ -86,6 +86,27 @@ class TaskForm(forms.ModelForm):
             self.fields.pop("assignees", None)
 
 
+class TaskSearchForm(forms.Form):
+    query = forms.CharField(
+        max_length=250,
+        required=False,
+        label="",
+        widget=forms.TextInput(
+            attrs={
+                "placeholder": "Search by task name...",
+                "class": "form-control mr-2",
+            }
+        )
+    )
+    priority = forms.ChoiceField(
+        required=False,
+        choices=[
+            ("", "All priority"),
+            *Task._meta.get_field('priority').choices,
+        ]
+    )
+
+
 class WorkerCreationForm(UserCreationForm):
     phone_number = forms.CharField(
         required=False,
@@ -140,3 +161,23 @@ class WorkerUpdateForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         if user is None or not user.is_staff:
             self.fields.pop("position", None)
+
+
+class WorkerSearchForm(forms.Form):
+        query = forms.CharField(
+            max_length=250,
+            required=False,
+            label="",
+            widget=forms.TextInput(
+                attrs={
+                    "placeholder": "Search by username or name...",
+                    "class": "form-control mr-2",
+                }
+            )
+        )
+        position = forms.ModelChoiceField(
+            queryset=Position.objects.all(),
+            required=False,
+            label="",
+            empty_label="All positions",
+        )

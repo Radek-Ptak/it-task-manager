@@ -1,3 +1,4 @@
+from django.contrib.auth.views import PasswordResetView
 from django.urls import path
 
 from .views import (
@@ -16,6 +17,7 @@ from .views import (
     WorkerDeleteView,
     TaskTypeCreateView,
     TaskTypeUpdateView, TaskTypeDeleteView, PositionCreateView, PositionUpdateView, PositionDeleteView,
+    WorkerPasswordChangeView,
 )
 
 urlpatterns = [
@@ -68,6 +70,11 @@ urlpatterns = [
         "workers/<int:pk>/delete/",
         WorkerDeleteView.as_view(),
         name="worker-delete"
+    ),
+    path(
+        "password-change/",
+        WorkerPasswordChangeView.as_view(),
+        name="password-change"
     ),
     path(
         "task-types/",

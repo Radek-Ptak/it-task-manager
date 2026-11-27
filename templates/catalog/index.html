@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
 {% block title %}
   <title>Home | IT Task Manager</title>
 {% endblock %}
@@ -6,6 +7,10 @@
   <h1>IT Company Task Manager</h1>
   <p>Welcome to the IT Company Task Manager!</p>
   <h2>Overview</h2>
+  <form action="{% url 'catalog:task-list' %}" method="get" class="form-inline mb-3">
+    {{ search_form.query }}
+    <input class="btn btn-secondary" type="submit" value="Search tasks">
+  </form>
   <p>The system currently contains:</p>
   <ul>
     <li><strong>Workers:</strong> {{ num_workers }}</li>
