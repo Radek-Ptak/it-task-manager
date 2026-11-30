@@ -155,6 +155,16 @@ class WorkerDetailView(LoginRequiredMixin, generic.DetailView):
         "tasks"
     )
 
+    def get_context_data(self, *, object_list=None, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["completed_tasks"] = self.object.tasks.filter(
+            is_completed=True
+        )
+        context["incomplete_tasks"] = self.object.tasks.filter(
+            is_completed=False
+        )
+        return context
+
 
 class WorkerCreateView(
     LoginRequiredMixin,

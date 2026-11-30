@@ -15,17 +15,30 @@
     Phone:
     {{ worker.phone_number|default:"No phone number" }}
   </p>
-  <h2>Assigned tasks</h2>
+  <h2>Completed tasks</h2>
   <ul>
-    {% for task in worker.tasks.all %}
+    {% for task in completed_tasks %}
       <li>
         <a href="{% url 'catalog:task-detail' pk=task.pk %}">
           {{ task.name }}
         </a>
       </li>
     {% empty %}
-      <li>No tasks assigned.</li>
+      <li>No completed tasks.</li>
     {% endfor %}
+  </ul>
+  </ul>
+  <h2>Incomplete tasks</h2>
+  <ul>
+  {% for task in incomplete_tasks %}
+    <li>
+      <a href="{% url 'catalog:task-detail' pk=task.pk %}">
+        {{ task.name }}
+      </a>
+    </li>
+  {% empty %}
+    <li>No incomplete tasks.</li>
+  {% endfor %}
   </ul>
   <a href="{% url 'catalog:worker-delete' pk=worker.id %}" class="btn btn-danger link-to-page">
     Delete
