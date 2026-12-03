@@ -26,6 +26,12 @@ class Worker(AbstractUser):
         related_name="workers",
     )
 
+    def save(self, *args, **kwargs):
+        if self.phone_number == "":
+            self.phone_number = None
+        super().save(*args, **kwargs)
+
+
     class Meta:
         ordering = ["username"]
         verbose_name = "worker"

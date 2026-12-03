@@ -143,7 +143,7 @@ class TaskSearchTest(TestCase):
 
     def test_search_task_by_name(self):
         response = self.client.get(
-            reverse("catalog:task-list"),
+            TASK_LIST_URL,
             {"query": self.task.name},
         )
         self.assertEqual(response.status_code, 200)
@@ -152,7 +152,7 @@ class TaskSearchTest(TestCase):
 
     def test_filter_search_task_by_priority(self):
         response = self.client.get(
-            reverse("catalog:task-list"),
+            TASK_LIST_URL,
             {"priority": Task.Priority.HIGH},
         )
         self.assertEqual(response.status_code, 200)
