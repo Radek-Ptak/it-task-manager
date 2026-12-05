@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+  <title>Login | IT Task Manager</title>
+{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-sm p-4 p-md-5" style="max-width: 440px; width: 100%;">
+      <div class="card-body">
+        <div class="text-center mb-4">
+          <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+               style="width: 56px; height: 56px; background-color: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+            <i class="fas fa-lock fa-lg"></i>
+          </div>
+          <h2 class="h4 font-weight-bold mb-1">Welcome back</h2>
+          <p class="text-muted small mb-0">Sign in to manage your tasks and team</p>
+        </div>
+
+        {% if form.errors %}
+          <div class="alert alert-danger small" role="alert">
+            <i class="fas fa-exclamation-circle mr-1"></i>
+            Your username and password didn't match. Please try again.
+          </div>
+        {% endif %}
+
+        {% if next %}
+          <div class="alert alert-info small" role="alert">
+            <i class="fas fa-info-circle mr-1"></i>
+            Please log in to see this page.
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}">
+          {% csrf_token %}
+          {{ form|crispy }}
+
+          <button type="submit" class="btn btn-primary btn-block py-2 mt-3 font-weight-bold">
+            <i class="fas fa-sign-in-alt mr-2"></i> Login
+          </button>
+          <input type="hidden" name="next" value="{{ next }}" />
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

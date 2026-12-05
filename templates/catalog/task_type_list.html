@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}
+  <title>Task Types | IT Task Manager</title>
+{% endblock %}
+{% block content %}
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 p-3 rounded"
+       style="background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); border: 1px solid #cbd5e1;">
+    <div>
+      <h1 class="h3 font-weight-bold mb-1 text-dark">Task types</h1>
+      <p class="mb-0" style="color: #1e293b;">Group tasks by category and manage assigned items.</p>
+    </div>
+    <div class="d-flex align-items-center mt-3 mt-md-0">
+      <a href="{% url 'catalog:task-type-create' %}" class="btn btn-success shadow-sm font-weight-bold">
+        <i class="fas fa-plus mr-1"></i> Create
+      </a>
+      <a href="{% url 'catalog:index' %}" class="btn btn-secondary ml-2 font-weight-bold">
+        <i class="fas fa-home mr-1"></i> Back
+      </a>
+    </div>
+  </div>
+
+  <div class="row">
+    {% for task_type in task_types %}
+      <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow" style="background-color: rgba(255, 255, 255, 0.96); border: 1px solid #cbd5e1;">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                <h5 class="font-weight-bold mb-0 text-dark">{{ task_type.name }}</h5>
+                <span class="badge badge-light border text-dark px-2 py-1">
+                  {{ task_type.tasks_count }} task{{ task_type.tasks_count|pluralize }}
+                </span>
+              </div>
+
+              <div class="tasks-scroll mb-3">
+                <ul class="mb-0">
+                  {% for task in task_type.tasks.all %}
+                    <li class="mb-1">
+                      <a href="{% url 'catalog:task-detail' pk=task.pk %}" class="text-dark">
+                        {{ task.name }}
+                      </a>
+                    </li>
+                  {% empty %}
+                    <li class="text-muted">No tasks for this type.</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-3 border-top d-flex justify-content-end">
+              <a href="{% url 'catalog:task-type-update' pk=task_type.pk %}"
+                 class="btn btn-sm btn-primary font-weight-bold">
+                Update
+              </a>
+              <a href="{% url 'catalog:task-type-delete' pk=task_type.pk %}"
+                 class="btn btn-sm btn-danger font-weight-bold ml-2">
+                Delete
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="card shadow" style="background-color: rgba(255, 255, 255, 0.96); border: 1px solid #cbd5e1;">
+          <div class="card-body text-center py-4">
+            <p class="mb-0 font-weight-bold text-dark">No task types available.</p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
