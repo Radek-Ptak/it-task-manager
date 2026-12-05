@@ -1,7 +1,23 @@
 {% extends "base.html" %}
 
-{% block content %}
-<p>Logged out!</p>
+{% block title %}
+  <title>Logged Out | IT Task Manager</title>
+{% endblock %}
 
-<a href="{% url 'login'%}">Click here to login again.</a>
+{% block content %}
+  <div class="d-flex justify-content-center align-items-center" style="min-height: 65vh;">
+    <div class="card shadow-sm text-center p-4 p-md-5" style="max-width: 440px; width: 100%;">
+      <div class="card-body">
+        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+             style="width: 64px; height: 64px; background-color: rgba(16, 185, 129, 0.1); color: #10b981;">
+          <i class="fas fa-check-circle fa-2x"></i>
+        </div>
+        <h2 class="h4 font-weight-bold mb-2">You have been logged out</h2>
+        <p class="text-muted mb-4">Your session has ended safely. Ready to jump back in?</p>
+        <a href="{% url 'login' %}" class="btn btn-primary btn-block py-2">
+          <i class="fas fa-sign-in-alt mr-2"></i> Log in again
+        </a>
+      </div>
+    </div>
+  </div>
 {% endblock %}

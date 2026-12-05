@@ -38,7 +38,7 @@ class TaskListView(LoginRequiredMixin, generic.ListView):
     )
     template_name = "catalog/task_list.html"
     context_object_name = "tasks"
-    paginate_by = 3
+    paginate_by = 4
 
     def get_context_data(self, *, object_list=None, **kwargs):
         context = super(TaskListView, self).get_context_data(**kwargs)
@@ -223,7 +223,7 @@ class TaskTypeListView(generic.ListView):
     model = TaskType
     template_name = "catalog/task_type_list.html"
     context_object_name = "task_types"
-    paginate_by = 5
+    paginate_by = 4
 
     def get_queryset(self):
         return TaskType.objects.annotate(

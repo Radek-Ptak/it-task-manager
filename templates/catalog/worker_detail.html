@@ -3,50 +3,97 @@
   <title>{{ worker.username }} | IT Task Manager</title>
 {% endblock %}
 {% block content %}
-  <h1>{{ worker.get_full_name|default:worker.username }}</h1>
-  <p>Worker ID: {{ worker.id }}</p>
-  <p>Username: {{ worker.username }}</p>
-  <p>Email: {{ worker.email }}</p>
-  <p>
-    Position:
-    {{ worker.position.name|default:"No position" }}
-  </p>
-  <p>
-    Phone:
-    {{ worker.phone_number|default:"No phone number" }}
-  </p>
-  <h2>Completed tasks</h2>
-  <ul>
-    {% for task in completed_tasks %}
-      <li>
-        <a href="{% url 'catalog:task-detail' pk=task.pk %}">
-          {{ task.name }}
-        </a>
-      </li>
-    {% empty %}
-      <li>No completed tasks.</li>
-    {% endfor %}
-  </ul>
-  </ul>
-  <h2>Incomplete tasks</h2>
-  <ul>
-  {% for task in incomplete_tasks %}
-    <li>
-      <a href="{% url 'catalog:task-detail' pk=task.pk %}">
-        {{ task.name }}
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 p-3 rounded"
+       style="background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); border: 1px solid #cbd5e1;">
+    <div>
+      <h1 class="h3 font-weight-bold mb-1 text-dark">
+        {{ worker.get_full_name|default:worker.username }}
+      </h1>
+      <p class="mb-0" style="color: #1e293b;">
+        Worker profile, contact info, and assigned tasks.
+      </p>
+    </div>
+    <div class="d-flex flex-wrap align-items-center mt-3 mt-md-0">
+      <a href="{% url 'catalog:worker-update' pk=worker.id %}" class="btn btn-primary font-weight-bold">
+        <i class="fas fa-edit mr-1"></i> Update
       </a>
-    </li>
-  {% empty %}
-    <li>No incomplete tasks.</li>
-  {% endfor %}
-  </ul>
-  <a href="{% url 'catalog:worker-delete' pk=worker.id %}" class="btn btn-danger link-to-page">
-    Delete
-  </a>
-  <a href="{% url 'catalog:worker-update' pk=worker.id %}" class="btn btn-primary link-to-page">
-    Update
-  </a>
-  <a href="{% url 'catalog:worker-list' %}" class="btn btn-secondary">
-    Cancel
-  </a>
+      <a href="{% url 'catalog:worker-delete' pk=worker.id %}" class="btn btn-danger font-weight-bold ml-2">
+        <i class="fas fa-trash mr-1"></i> Delete
+      </a>
+      <a href="{% url 'catalog:worker-list' %}" class="btn btn-secondary font-weight-bold ml-2">
+        <i class="fas fa-reply mr-1"></i> Back to list
+      </a>
+    </div>
+  </div>
+  <div class="card mb-4 shadow" style="background-color: rgba(255, 255, 255, 0.96); border: 1px solid #cbd5e1;">
+    <div class="card-body">
+      <h5 class="font-weight-bold mb-3 text-dark">Worker Details</h5>
+      <div class="row">
+        <div class="col-md-6 mb-2">
+          <strong class="text-dark">Worker ID:</strong>
+          <span style="color: #334155;">{{ worker.id }}</span>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong class="text-dark">Username:</strong>
+          <span style="color: #334155;">{{ worker.username }}</span>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong class="text-dark">Email:</strong>
+          <span style="color: #334155;">{{ worker.email|default:"No email" }}</span>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong class="text-dark">Position:</strong>
+          <span class="badge badge-light border text-dark px-2 py-1">
+            {{ worker.position.name|default:"No position" }}
+          </span>
+        </div>
+        <div class="col-md-6 mb-0">
+          <strong class="text-dark">Phone:</strong>
+          <span style="color: #334155;">{{ worker.phone_number|default:"No phone number" }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 shadow" style="background-color: rgba(255, 255, 255, 0.96); border: 1px solid #cbd5e1;">
+        <div class="card-body">
+          <h5 class="font-weight-bold mb-3 text-dark">
+            <i class="fas fa-check-circle text-success mr-2"></i>Completed tasks
+          </h5>
+          <ul class="mb-0 pl-3">
+            {% for task in completed_tasks %}
+              <li class="mb-2">
+                <a href="{% url 'catalog:task-detail' pk=task.pk %}" class="font-weight-bold text-dark">
+                  {{ task.name }}
+                </a>
+              </li>
+            {% empty %}
+              <li class="text-muted">No completed tasks.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 shadow" style="background-color: rgba(255, 255, 255, 0.96); border: 1px solid #cbd5e1;">
+        <div class="card-body">
+          <h5 class="font-weight-bold mb-3 text-dark">
+            <i class="fas fa-hourglass-half text-primary mr-2"></i>Incomplete tasks
+          </h5>
+          <ul class="mb-0 pl-3">
+            {% for task in incomplete_tasks %}
+              <li class="mb-2">
+                <a href="{% url 'catalog:task-detail' pk=task.pk %}" class="font-weight-bold text-dark">
+                  {{ task.name }}
+                </a>
+              </li>
+            {% empty %}
+              <li class="text-muted">No incomplete tasks.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
 {% endblock %}

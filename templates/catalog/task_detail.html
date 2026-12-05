@@ -3,33 +3,88 @@
   <title>{{ task.name }} | IT Task Manager</title>
 {% endblock %}
 {% block content %}
-  <h1>
-    {{ task.name }}
-  </h1>
-  <p>Created by:
-    {{ task.created_by.get_full_name|default:task.created_by.username }}
-  </p>
-  <p>Task ID: {{ task.id }}</p>
-  <p>Task description: {{ task.description }}</p>
-  <p>Type: {{ task.task_type.name }}</p>
-  <p>Priority: {{ task.get_priority_display }}</p>
-  <p>Deadline: {{ task.deadline|date:"d.m.Y" }}</p>
-  <p>Completed: {{ task.is_completed|yesno:"Completed,Not completed" }}</p>
-  <h2>Assignees</h2>
-  <ul>
-    {% for worker in task.assignees.all %}
-      <li>{{ worker.get_full_name|default:worker.username }} — {{ worker.position }}</li>
-    {% empty %}
-      <li>No workers assigned.</li>
-    {% endfor %}
-  </ul>
-  <a href="{% url 'catalog:task-delete' pk=task.id %}" class="btn btn-danger link-to-page">
-    Delete
-  </a>
-  <a href="{% url 'catalog:task-update' pk=task.id %}" class="btn btn-primary link-to-page">
-    Update
-  </a>
-  <a href="{% url 'catalog:task-list' %}" class="btn btn-secondary">
-    Cancel
-  </a>
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 p-3 rounded"
+       style="background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); border: 1px solid #cbd5e1;">
+    <div>
+      <h1 class="h3 font-weight-bold mb-1 text-dark">{{ task.name }}</h1>
+      <p class="mb-0" style="color: #1e293b;">
+        Task details, deadline, status, and assigned team members.
+      </p>
+    </div>
+    <div class="d-flex flex-wrap align-items-center mt-3 mt-md-0">
+      <a href="{% url 'catalog:task-update' pk=task.id %}" class="btn btn-primary font-weight-bold">
+        <i class="fas fa-edit mr-1"></i> Update
+      </a>
+      <a href="{% url 'catalog:task-delete' pk=task.id %}" class="btn btn-danger font-weight-bold ml-2">
+        <i class="fas fa-trash mr-1"></i> Delete
+      </a>
+      <a href="{% url 'catalog:task-list' %}" class="btn btn-secondary font-weight-bold ml-2">
+        <i class="fas fa-reply mr-1"></i> Back to list
+      </a>
+    </div>
+  </div>
+
+  <div class="card mb-4 shadow" style="background-color: rgba(255, 255, 255, 0.96); border: 1px solid #cbd5e1;">
+    <div class="card-body">
+      <h2 class="h5 font-weight-bold mb-3 text-dark">Task Details</h2>
+      <div class="row">
+        <div class="col-md-6 mb-2">
+          <strong class="text-dark">Task ID:</strong>
+          <span style="color: #334155;">{{ task.id }}</span>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong class="text-dark">Created by:</strong>
+          <span style="color: #334155;">
+            {{ task.created_by.get_full_name|default:task.created_by.username }}
+          </span>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong class="text-dark">Type:</strong>
+          <span class="badge badge-light border text-dark px-2 py-1">
+            {{ task.task_type.name }}
+          </span>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong class="text-dark">Priority:</strong>
+          <span class="badge badge-light border text-dark px-2 py-1">
+            {{ task.get_priority_display }}
+          </span>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong class="text-dark">Deadline:</strong>
+          <span style="color: #334155;">{{ task.deadline|date:"d.m.Y" }}</span>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong class="text-dark">Completed:</strong>
+          <span class="badge badge-light border text-dark px-2 py-1">
+            {{ task.is_completed|yesno:"Completed,Not completed" }}
+          </span>
+        </div>
+        <div class="col-12 mb-0">
+          <strong class="text-dark">Description:</strong>
+          <p class="mt-1 mb-0" style="color: #334155;">{{ task.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow" style="background-color: rgba(255, 255, 255, 0.96); border: 1px solid #cbd5e1;">
+    <div class="card-body">
+      <h2 class="h5 font-weight-bold mb-3 text-dark">Assignees</h2>
+      <ul class="mb-0 pl-3">
+        {% for worker in task.assignees.all %}
+          <li class="mb-2">
+            <a href="{% url 'catalog:worker-detail' pk=worker.pk %}" class="font-weight-bold text-dark">
+              {{ worker.get_full_name|default:worker.username }}
+            </a>
+            {% if worker.position %}
+              <span class="small ml-1" style="color: #475569;">({{ worker.position.name }})</span>
+            {% endif %}
+          </li>
+        {% empty %}
+          <li class="text-muted">No workers assigned.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
 {% endblock %}

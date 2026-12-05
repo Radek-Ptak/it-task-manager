@@ -3,65 +3,73 @@
   <title>Positions | IT Task Manager</title>
 {% endblock %}
 {% block content %}
-  <div class="d-flex justify-content-between">
-  <h1>Positions</h1>
-    <div class="d-flex align-items-center">
-      <a href="{% url 'catalog:position-create' %}" class="btn btn-success d-flex justify-content-center align-items-center">
-        Create
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 p-3 rounded"
+       style="background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); border: 1px solid #cbd5e1;">
+    <div>
+      <h1 class="h3 font-weight-bold mb-1 text-dark">Positions</h1>
+      <p class="mb-0" style="color: #1e293b;">
+        Manage team roles and see workers assigned to each position.
+      </p>
+    </div>
+    <div class="d-flex align-items-center mt-3 mt-md-0">
+      <a href="{% url 'catalog:position-create' %}" class="btn btn-success shadow-sm font-weight-bold">
+        <i class="fas fa-plus mr-1"></i> Create
       </a>
-      <a href="{% url 'catalog:index' %}" class="btn btn-secondary ml-2">
-        Back
+      <a href="{% url 'catalog:index' %}" class="btn btn-secondary ml-2 font-weight-bold">
+        <i class="fas fa-home mr-1"></i> Back
       </a>
     </div>
   </div>
-  <table class="table table-bordered">
-    <thead>
-      <tr>
-        <th>Position type</th>
-        <th>Number</th>
-        <th>Workers</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for position in positions %}
-        <tr>
-          <td>{{ position.name }}</td>
-          <td>
-            {{ position.workers_count }}
-            worker{{ position.workers_count|pluralize }}
-          </td>
-          <td>
-            <div class="workers-scroll">
-              <ul class="mb-0">
-                {% for worker in position.workers.all %}
-                  <li>
-                    <a href="{% url 'catalog:worker-detail' pk=worker.pk %}">
-                      {{ worker.get_full_name|default:worker.username }}
-                    </a>
-                  </li>
-                {% empty %}
-                  <li>No workers with this position.</li>
-                {% endfor %}
-              </ul>
+
+  <div class="row">
+    {% for position in positions %}
+      <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow" style="background-color: rgba(255, 255, 255, 0.96); border: 1px solid #cbd5e1;">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                <h5 class="font-weight-bold mb-0 text-dark">{{ position.name }}</h5>
+                <span class="badge badge-light border text-dark px-2 py-1">
+                  {{ position.workers_count }} worker{{ position.workers_count|pluralize }}
+                </span>
+              </div>
+
+              <div class="workers-scroll mb-3">
+                <ul class="mb-0 pl-3">
+                  {% for worker in position.workers.all %}
+                    <li class="mb-1">
+                      <a href="{% url 'catalog:worker-detail' pk=worker.pk %}" class="text-dark">
+                        {{ worker.get_full_name|default:worker.username }}
+                      </a>
+                    </li>
+                  {% empty %}
+                    <li class="text-muted">No workers with this position.</li>
+                  {% endfor %}
+                </ul>
+              </div>
             </div>
-          </td>
-          <td>
-            <a href="{% url 'catalog:position-update' pk=position.pk %}"
-               class="btn btn-primary btn-sm">
-              Update
-            </a>
-            <a href="{% url 'catalog:position-delete' pk=position.pk %}"
-               class="btn btn-danger btn-sm">
-              Delete
-            </a>
-          </td>
-        </tr>
-      {% empty %}
-        <tr>
-          <td colspan="4">No positions available.</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+
+            <div class="pt-3 border-top d-flex justify-content-end">
+              <a href="{% url 'catalog:position-update' pk=position.pk %}"
+                 class="btn btn-sm btn-primary font-weight-bold">
+                Update
+              </a>
+              <a href="{% url 'catalog:position-delete' pk=position.pk %}"
+                 class="btn btn-sm btn-danger font-weight-bold ml-2">
+                Delete
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="card shadow" style="background-color: rgba(255, 255, 255, 0.96); border: 1px solid #cbd5e1;">
+          <div class="card-body text-center py-4">
+            <p class="mb-0 font-weight-bold text-dark">No positions available.</p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
 {% endblock %}

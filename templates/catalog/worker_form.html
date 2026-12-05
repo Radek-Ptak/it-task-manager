@@ -1,23 +1,51 @@
 {% extends "base.html" %}
 {% load crispy_forms_filters %}
-
+{% block title %}
+  <title>{{ object|yesno:"Update,Create" }} worker | IT Task Manager</title>
+{% endblock %}
 {% block content %}
-  <h1>{{ object|yesno:"Update,Create" }} worker</h1>
-  <form action="" method="post" novalidate>
-    {% csrf_token %}
-    {{ form|crispy }}
-    <div class="mt-3">
-      <input type="submit" value="Submit" class="btn btn-primary">
-      <a href="{% url 'catalog:worker-list' %}"
-         class="btn btn-secondary">
-        Cancel
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 p-3 rounded"
+       style="background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); border: 1px solid #cbd5e1;">
+    <div>
+      <h1 class="h3 font-weight-bold mb-1 text-dark">{{ object|yesno:"Update,Create" }} worker</h1>
+      <p class="mb-0" style="color: #1e293b;">
+        {{ object|yesno:"Edit worker account details and role,Add a new team member to the workspace" }}.
+      </p>
+    </div>
+    <div class="mt-3 mt-md-0">
+      <a href="{% url 'catalog:worker-list' %}" class="btn btn-secondary font-weight-bold">
+        <i class="fas fa-reply mr-1"></i> Back to list
       </a>
     </div>
-  </form>
-  {% if object and user == object %}
-    <a href="{% url 'catalog:password-change' %}"
-       class="btn btn-warning mt-3">
-      Change my password
-    </a>
-  {% endif %}
+  </div>
+  <div class="card shadow" style="background-color: rgba(255, 255, 255, 0.96); border: 1px solid #cbd5e1;">
+    <div class="card-body">
+      <form action="" method="post" novalidate>
+        {% csrf_token %}
+        {{ form|crispy }}
+
+        <div class="mt-4 pt-3 border-top d-flex flex-wrap align-items-center justify-content-between">
+          <div>
+            <button type="submit" class="btn btn-primary font-weight-bold">
+              <i class="fas fa-check mr-1"></i> Submit
+            </button>
+            {% if object %}
+              <a href="{% url 'catalog:worker-detail' pk=object.pk %}" class="btn btn-secondary font-weight-bold ml-2">
+                <i class="fas fa-times mr-1"></i> Cancel
+              </a>
+            {% else %}
+              <a href="{% url 'catalog:worker-list' %}" class="btn btn-secondary font-weight-bold ml-2">
+                <i class="fas fa-times mr-1"></i> Cancel
+              </a>
+            {% endif %}
+          </div>
+          {% if object and user == object %}
+            <a href="{% url 'catalog:password-change' %}" class="btn btn-warning font-weight-bold mt-2 mt-sm-0">
+              <i class="fas fa-key mr-1"></i> Change my password
+            </a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
 {% endblock %}
