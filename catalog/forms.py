@@ -178,6 +178,5 @@ class WorkerSearchForm(forms.Form):
         position = forms.ModelChoiceField(
             queryset=Position.objects.all(),
             required=False,
-            label="",
             empty_label="All positions",
         )

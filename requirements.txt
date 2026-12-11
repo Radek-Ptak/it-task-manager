@@ -2,4 +2,4 @@ django
 flake8
 django-debug-toolbar
 django-crispy-forms
-crispy-bootstrap4
+crispy-bootstrap5
